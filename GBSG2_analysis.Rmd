@@ -27,7 +27,7 @@ The variable horTh indicates whether the patient received hormonal therapy (tamo
 
 ### 2.1 - Dataset
 
-The dataset we will study is the German Breast Cancer Study Group 2 (GBSG2) study (M Schumacher et al, 1994). This study compares the effectiveness of three vs six cycles of chemotherapy with or without tamoxifen, with the aim of comparing recurrence-free and overall survival between the different treatment groups. In the dataset, the variable `horTh` indicates whether the individual received tamoxifen. There are 686 observations, all who have full covariate data, which is more than the 473 individuals in the randomised trial in the Schumacher et al. study. This means that we cannot assume that the treatment was randomly assigned to all individuals in the GBSG2 dataset. 
+The dataset we will study is from a Comprehensive Cohort study in which patients who consented were randomised, while others, with their doctors, chose treatment. Of the 720 patients who were recruited, around two-thirds of them were randomised, and the 686 patients with complete covariate data, more than the 473 in Schumacher et al. (1994), combine randomised and non-randomised patients to form the dataset `GBSG2` found in the `TH.data` library in R. This means that we cannot assume that the treatment was randomly assigned to all individuals in the GBSG2 dataset. This dataset compares the effectiveness of three vs six cycles of chemotherapy with or without tamoxifen, with the aim of comparing recurrence-free and overall survival between the different treatment groups. In the dataset, the variable `horTh` indicates whether the individual received tamoxifen. 
 
 
 ### 2.2 - Endpoint and Censoring
@@ -47,9 +47,7 @@ GBSG2 %>%
   tbl_summary(by = horTh)
 ```
 
-From this table, we can see that the median age, and the menopausal status is different between groups. Those in the treatment group are on average 8 years older, and are 28 percentage points higher rate of being post menopause. This strongly suggests that the treatment was not randomly assigned, and hence we must have this in mind throughout the analysis, and adjust our models accordingly.
-
-
+From this table, we can see that the median age, and the menopausal status is different between groups. Those in the treatment group are on average 8 years older, and are 28 percentage points higher rate of being post menopause. This confirms that the treatment was not randomly assigned, and hence we must have this in mind throughout the analysis.
 
 ## 3 - Non-parametric Survival Analysis
 
