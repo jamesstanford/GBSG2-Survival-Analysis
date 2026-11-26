@@ -32,7 +32,7 @@ The dataset we will study is from a Comprehensive Cohort study in which patients
 
 ### 2.2 - Endpoint and Censoring
 
-The data shows that there were 299 events (where the breast cancer recurred), and 387 censored observations, so around 56.4% of individuals were censored. Censored here means that when the patient was last followed up, they did not have a recurrence. The actual recurrence-free survival time is not known, due to loss of follow up (the individual left the study), or the study ended before the cancer recurred in the individual. 
+The data shows that there were 299 events, and 387 censored observations, so around 56.4% of individuals were censored. Censored here means that when the patient was last followed up, they did not have a recurrence. The actual recurrence-free survival time is not known, due to loss of follow up (the individual left the study), or the study ended before the cancer recurred in the individual. 
 
 ### 2.3 - Baseline Characteristics
 
@@ -47,7 +47,7 @@ GBSG2 %>%
   tbl_summary(by = horTh)
 ```
 
-From this table, we can see that the median age, and the menopausal status is different between groups. Those in the treatment group are on average 8 years older, and are 28 percentage points higher rate of being post menopause. This confirms that the treatment was not randomly assigned, and hence we must have this in mind throughout the analysis.
+From this table, we can see that the median age, and the menopausal status is different between groups. Those in the treatment group have a median age 8 years older, and are 28 percentage points higher rate of being post menopause. This confirms that the treatment was not randomly assigned, and hence we must have this in mind throughout the analysis, adjust the models, and speak of association rather than causation.
 
 ## 3 - Non-parametric Survival Analysis
 
